@@ -1,4 +1,12 @@
-# UIBE 教室空闲时间表
+# UIBE 教室空闲时间表 · 旧网站（精简原版）
+
+> **新 / 旧网站说明（独立部署、完全隔离、互不跳转）**
+>
+> | 版本 | 在线地址 | 仓库 | 说明 |
+> | :--- | :--- | :--- | :--- |
+> | **旧网站（本仓库 · 精简原版）** | https://4gcy6tzy6n-coder.github.io/system/ | https://github.com/4gcy6tzy6n-coder/system | 极简轻量原版，专注快速查询与数据采集脚本 |
+> | **新网站（强化演示版）** | https://4gcy6tzy6n-coder.github.io/uibe-classroom-studio/ | https://github.com/4gcy6tzy6n-coder/uibe-classroom-studio | 多分页视图、星期与 7×13 周热力矩阵、3D 教学楼拆解、机械监测台与每日数据视频 |
+
 
 对外经济贸易大学教室空闲查询：选一间教室，直接看它**今天什么时候上课、什么时候空闲**。
 一个页面，三条信息：上课时间段（带课程名和老师）、空闲时间段、13 节速览条。

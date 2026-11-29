@@ -1,355 +1,87 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>UIBE 教室空闲时间表 · Architectural Motion Edition</title>
-  <meta name="description" content="对外经济贸易大学教室空闲查询与三维建筑动态可视化平台。">
-  <link rel="icon" href="assets/uibe-logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="lib/anatomy/iso.css">
-  <link rel="stylesheet" href="css/app.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UIBE 教室空闲时间表</title>
+<meta name="description" content="对外经贸大学教室空闲查询：查一间教室今天哪几节空着，或按时段找一间空教室。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="UIBE 教室空闲时间表">
+<meta property="og:description" content="查一间教室今天哪几节空着，或按时段找一间空教室。">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/uibe-logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
-<body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+<body data-page="home">
+<a class="skip" href="#main">跳到正文</a>
 
-  <!-- 顶部明确清晰的页面导航栏 -->
-  <header class="topbar">
-    <div class="wrap topbar__inner">
-      <a class="brand" href="#overview" data-route="overview" aria-label="UIBE 教室空闲时间表 首页">
-        <img src="assets/uibe-logo.svg" alt="" width="30" height="30" class="brand__logo">
-        <div class="brand__text">
-          <strong>UIBE <em>空闲教室</em></strong>
-          <span>2026–2027-1</span>
-        </div>
-      </a>
-
-      <nav class="nav" aria-label="主导航">
-        <button type="button" class="nav__btn is-active" data-route="overview">首页总览</button>
-        <button type="button" class="nav__btn" data-route="room-inspector">查单间教室</button>
-        <button type="button" class="nav__btn" data-route="free-finder">按时段找空</button>
-        <button type="button" class="nav__btn" data-route="dissection">3D 教学楼</button>
-        <button type="button" class="nav__btn" data-route="remotion-studio">每日数据视频</button>
-      </nav>
-
-      <div class="topbar__controls">
-        <label class="ctrl-period" title="当前全站观察节次">
-          <span>节次</span>
-          <select id="global-period"></select>
-        </label>
-        <button type="button" class="mini-btn" id="btn-demo-tour" title="一键自动巡览全部 6 大技能页面">▶ 演示</button>
-        <button type="button" class="mini-btn" id="btn-theme" title="切换浅色纸墨 / 深色蓝图">◐ 深色</button>
-        <button type="button" class="btn btn--sm btn--outline" id="btn-motion-lab">✦ 调参</button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" class="views-host">
-    <!-- ==================== VIEW 1: 首页总览 + Hairline ==================== -->
-    <section id="overview" class="view is-active" data-view="overview" aria-label="首页总览">
-      <div class="wrap">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow-row">
-              <span class="skill-pill">01 · /motion-design</span>
-              <span class="skill-pill">02 · CSS-Spring</span>
-              <span class="meta-chip" id="hero-week-badge">第 -- 教学周</span>
-            </div>
-            <h1>对外经贸大学<br><em>教室空闲时间表</em></h1>
-            <p class="hero-lead" id="hero-summary">正在加载全校 211 间排课教室实时数据…</p>
-
-            <!-- 首页日期与星期快捷选择器 -->
-            <div class="weekday-bar" data-weekday-bar="overview"></div>
-
-            <div class="kpi-grid">
-              <div class="kpi-card">
-                <span class="kpi-card__lbl">当前节次空闲</span>
-                <strong class="kpi-card__val is-free" id="kpi-now-free">--</strong>
-                <span class="kpi-card__sub" id="kpi-now-sub">第 -- 节</span>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-card__lbl">全天最空黄金节</span>
-                <strong class="kpi-card__val" id="kpi-peak-period">--</strong>
-                <span class="kpi-card__sub" id="kpi-peak-sub">-- 间教室空</span>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-card__lbl">实体排课教室</span>
-                <strong class="kpi-card__val" data-count="211" id="kpi-rooms">211</strong>
-                <span class="kpi-card__sub">覆盖 5 栋教学楼</span>
-              </div>
-              <div class="kpi-card">
-                <span class="kpi-card__lbl">全学期课次记录</span>
-                <strong class="kpi-card__val" data-count="43795" id="kpi-lessons">43,795</strong>
-                <span class="kpi-card__sub">18 周 · 112 天快照</span>
-              </div>
-            </div>
-
-            <!-- 13 节快速柱状导航条 -->
-            <div class="period-strip-card">
-              <div class="period-strip-card__head">
-                <strong>全校 13 节空闲分布速览</strong>
-                <span id="strip-overview-meta">点击任意节次全局同步</span>
-              </div>
-              <div class="overview-bars" id="overview-bars" role="list" aria-label="13 节空闲教室柱状图"></div>
-            </div>
-          </div>
-
-          <!-- Skill 04: Hairline 13 节动态线条艺术 -->
-          <div class="hero-hairline" id="hairline-mount"></div>
-        </div>
-
-        <!-- 快捷功能跳转入口卡片 -->
-        <div class="portal-grid" aria-label="快捷功能跳转">
-          <button type="button" class="portal-card" data-route="room-inspector">
-            <span class="portal-card__num">01 · /anatomy</span>
-            <h3>查单间教室</h3>
-            <p>按日期/星期选择具体教室，查看 13 节机械柱塞监测台与课程明细。</p>
-            <span class="portal-card__go">进入查单间 →</span>
-          </button>
-          <button type="button" class="portal-card" data-route="free-finder">
-            <span class="portal-card__num">02 · Spring Filter</span>
-            <h3>按时段找空教室</h3>
-            <p>指定星期与连续节次范围，一键列出整段空闲的自习教室。</p>
-            <span class="portal-card__go">进入找空教室 →</span>
-          </button>
-          <button type="button" class="portal-card" data-route="dissection">
-            <span class="portal-card__num">03 · /anatomy-reveal</span>
-            <h3>3D 教学楼拆解</h3>
-            <p>360° 旋转并逐层爆炸拆解宁远/求索/博学/知行/诚信楼，透视各层空闲。</p>
-            <span class="portal-card__go">进入 3D 剖解 →</span>
-          </button>
-          <button type="button" class="portal-card" data-route="remotion-studio">
-            <span class="portal-card__num">04 · Remotion</span>
-            <h3>每日数据导览视频</h3>
-            <p>30fps 确定性编排当日校园空闲态势 10s 短片，支持录制导出 WebM。</p>
-            <span class="portal-card__go">进入视频舞台 →</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 2: 查单间教室 + Anatomy ==================== -->
-    <section id="room-inspector" class="view" data-view="room-inspector" aria-label="查单间教室" hidden>
-      <div class="wrap">
-        <header class="sec-head sec-head--row">
-          <div>
-            <div class="eyebrow-row">
-              <span class="skill-pill">05 · /anatomy</span>
-              <span class="meta-chip">iso-kit 四阶纸墨着色 · 60+ 机械零件</span>
-            </div>
-            <h2>查单间教室 · 机械排课监测台</h2>
-            <p>切换日期/星期与目标教室，左侧精密机械监测台的 13 根弹簧柱塞与百分表实时反映它的全天占用与空闲率。</p>
-          </div>
-          <div class="sec-head__actions">
-            <button type="button" class="mini-btn" data-route="free-finder">去按时段找空 →</button>
-            <button type="button" class="mini-btn" data-route="dissection">去 3D 教学楼 →</button>
-          </div>
-        </header>
-
-        <!-- 日期与星期（周一~周日）独立选择器 -->
-        <div class="weekday-bar" data-weekday-bar="room-inspector"></div>
-
-        <div class="room-controls">
-          <label class="field">
-            <span>教学楼</span>
-            <select id="room-sel-building"></select>
-          </label>
-          <label class="field field--grow">
-            <span>教室（含座位数）</span>
-            <select id="room-sel-room"></select>
-          </label>
-          <label class="field">
-            <span>快速检索教室号</span>
-            <input type="search" id="room-search" placeholder="如 博109 / 宁203 / 金融…">
-          </label>
-        </div>
-
-        <div class="room-grid">
-          <div class="room-rig" id="anatomy-gauge-mount"></div>
-
-          <div class="room-details">
-            <div class="room-banner">
-              <div>
-                <h3 id="room-title">--</h3>
-                <p id="room-subtitle">--</p>
-              </div>
-              <div class="room-rate-badge" id="room-rate-badge">--% 空闲</div>
-            </div>
-
-            <div class="room-timeline-card">
-              <div class="room-timeline-card__head">
-                <span>13 节占用与空闲速览条（点击切换节次）</span>
-                <span id="room-source-note" class="source-note">离线快照</span>
-              </div>
-              <div class="slot-strip" id="room-strip"></div>
-              <div class="slot-axis">
-                <span>08:00</span><span>09:50</span><span>12:10</span><span>13:30</span><span>15:20</span><span>17:40</span><span>18:30</span><span>20:50</span>
-              </div>
-            </div>
-
-            <div class="answer-split">
-              <div class="answer-box answer-box--free">
-                <div class="answer-box__head">
-                  <span class="status-tag status-tag--free">空闲自习时段</span>
-                </div>
-                <div class="answer-box__body" id="room-free-list"></div>
-              </div>
-              <div class="answer-box answer-box--busy">
-                <div class="answer-box__head">
-                  <span class="status-tag status-tag--busy">当日排课记录</span>
-                </div>
-                <div class="answer-box__body" id="room-busy-list"></div>
-              </div>
-            </div>
-
-            <!-- 强化版新增：本周 7×13 教室全景空闲热力矩阵 -->
-            <div class="week-matrix-card">
-              <div class="week-matrix-card__head">
-                <strong>本周 7×13 空闲全景矩阵</strong>
-                <span>点击任意格子瞬间切换星期与节次</span>
-              </div>
-              <div class="week-matrix" id="room-week-matrix" role="grid" aria-label="教室本周 7 天 13 节空闲矩阵"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 3: 按时段找空教室 ==================== -->
-    <section id="free-finder" class="view" data-view="free-finder" aria-label="按时段找空教室" hidden>
-      <div class="wrap">
-        <header class="sec-head sec-head--row">
-          <div>
-            <div class="eyebrow-row">
-              <span class="skill-pill">01 · Stagger &lt;360ms</span>
-              <span class="skill-pill">02 · CSS-Spring Chips</span>
-            </div>
-            <h2>按时段反向找空教室</h2>
-            <p>先选星期或具体日期，再指定连续节次范围、教学楼与座位数，列出整段无课的自习教室。点击任意教室即可跳转查看单间课表。</p>
-          </div>
-          <div class="sec-head__actions">
-            <button type="button" class="mini-btn" data-route="room-inspector">去查单间教室 →</button>
-          </div>
-        </header>
-
-        <!-- 日期与星期（周一~周日）独立选择器 -->
-        <div class="weekday-bar" data-weekday-bar="free-finder"></div>
-
-        <form class="finder-bar" id="finder-form">
-          <label class="field">
-            <span>从第几节</span>
-            <select id="finder-from"></select>
-          </label>
-          <label class="field">
-            <span>到第几节</span>
-            <select id="finder-to"></select>
-          </label>
-          <label class="field">
-            <span>教学楼筛选</span>
-            <select id="finder-building"></select>
-          </label>
-          <label class="field">
-            <span>最低座位数</span>
-            <select id="finder-seats">
-              <option value="0">不限座位数</option>
-              <option value="40">≥ 40 座</option>
-              <option value="80">≥ 80 座（大教室）</option>
-              <option value="120">≥ 120 座（阶梯教室）</option>
-            </select>
-          </label>
-          <label class="field">
-            <span>关键词</span>
-            <input type="search" id="finder-query" placeholder="如 博2 / 实验室…">
-          </label>
-        </form>
-
-        <div class="finder-summary-bar" id="finder-summary"></div>
-        <div class="finder-groups" id="finder-results"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 4: 3D 教学楼拆解 (Anatomy-Reveal) ==================== -->
-    <section id="dissection" class="view" data-view="dissection" aria-label="3D 教学楼拆解" hidden>
-      <div class="wrap">
-        <header class="sec-head sec-head--row">
-          <div>
-            <div class="eyebrow-row">
-              <span class="skill-pill">06 · /anatomy-reveal</span>
-              <span class="meta-chip">TURN 3D 凸多面体实时投影引擎</span>
-            </div>
-            <h2>教学楼 3D 立体剖解与逐层透视</h2>
-            <p>按 UIBE 真实楼层结构建模（宁远楼 8F / 新求索楼 7F / 博学楼 4F / 知行楼 4F / 诚信楼 2F）。拖拽 360° 旋转、拉开楼层爆炸视图，点击任意教室直接跳转单间监测台。</p>
-          </div>
-          <div class="sec-head__actions">
-            <button type="button" class="mini-btn" data-route="room-inspector">去查单间教室 →</button>
-          </div>
-        </header>
-
-        <div class="weekday-bar" data-weekday-bar="dissection"></div>
-        <div id="anatomy-reveal-mount"></div>
-      </div>
-    </section>
-
-    <!-- ==================== VIEW 5: Remotion 每日数据视频 ==================== -->
-    <section id="remotion-studio" class="view" data-view="remotion-studio" aria-label="每日数据视频" hidden>
-      <div class="wrap">
-        <header class="sec-head sec-head--row">
-          <div>
-            <div class="eyebrow-row">
-              <span class="skill-pill">03 · Remotion</span>
-              <span class="meta-chip">30fps 确定性可编程视频舞台</span>
-            </div>
-            <h2>每日校园空闲态势 · 视频导览</h2>
-            <p>切换下方星期或日期，实时重新生成当日 10 秒数据短片，支持 16:9 / 9:16 切换与一键录制导出 WebM。</p>
-          </div>
-          <div class="sec-head__actions">
-            <button type="button" class="mini-btn" data-route="overview">返回首页总览 →</button>
-          </div>
-        </header>
-
-        <div class="weekday-bar" data-weekday-bar="remotion-studio"></div>
-        <div id="remotion-mount"></div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <div class="footer__brand">
-        <img src="assets/uibe-logo.svg" alt="" width="24" height="24">
-        <div>
-          <strong>UIBE 教室空闲时间表 · Architectural Motion Edition</strong>
-          <p>数据源基于 <a href="https://github.com/4gcy6tzy6n-coder/system" target="_blank" rel="noopener">4gcy6tzy6n-coder/system</a>（112 天全学期快照 + <code>/api/*</code> 实时兼容）</p>
-        </div>
-      </div>
-      <div class="footer__skills" aria-label="已集成技能清单">
-        <span class="skill-pill">01 motion-design</span>
-        <span class="skill-pill">02 motion / css-spring</span>
-        <span class="skill-pill">03 remotion</span>
-        <span class="skill-pill">04 hairline</span>
-        <span class="skill-pill">05 anatomy</span>
-        <span class="skill-pill">06 anatomy-reveal</span>
-      </div>
-    </div>
-  </footer>
-
-  <!-- 悬浮 Motion + CSS-Spring 实时调参抽屉 -->
-  <aside class="mlab-drawer" id="motion-lab-drawer" aria-hidden="true"></aside>
-
-  <!-- 强化版新增：自动演示导览悬浮控制条 -->
-  <div class="demo-dock" id="demo-dock" hidden role="status" aria-live="polite">
-    <span class="demo-dock__step" id="demo-step">1/5</span>
-    <span class="demo-dock__text" id="demo-text">正在演示…</span>
-    <div class="demo-dock__actions">
-      <button type="button" class="mini-btn" id="demo-next">下一幕 →</button>
-      <button type="button" class="mini-btn" id="demo-stop">结束演示</button>
-    </div>
+<header class="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="UIBE 空闲教室 首页">
+      <img class="brand__mark" src="assets/uibe-logo.svg" alt="" width="30" height="30">
+      <span class="brand__text">UIBE <em>空闲教室</em></span>
+    </a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="rooms.html">教室查询</a>
+      <a href="free.html">按时段找空</a>
+      <a href="about.html">数据说明</a>
+      <a href="https://4gcy6tzy6n-coder.github.io/uibe-classroom-studio/">3D 强化版 ↗</a>
+    </nav>
   </div>
+</header>
 
-  <script src="assets/gsap.min.js"></script>
-  <script src="lib/hairline-kernel.js"></script>
-  <script type="module" src="js/main.js"></script>
+<main id="main" class="home">
+  <div class="wrap">
+    <p class="eyebrow">对外经济贸易大学 · 2026–2027 秋季学期</p>
+    <h1>教室空闲时间表</h1>
+    <p class="lead">查一间教室今天哪几节空着，或者按时间段找一间能自习的教室。全校 211 间排课教室都在这里。</p>
+
+    <div class="home__stats">
+      <div><b data-count="rooms">212</b><span>间排课教室</span></div>
+      <div><b data-count="weeks">18</b><span>个教学周</span></div>
+      <div><b data-count="lessons">43,795</b><span>条课次记录</span></div>
+      <div><b>13</b><span>节 · 08:00–20:50</span></div>
+    </div>
+
+    <section class="entries" aria-label="查询入口">
+      <a class="entry" href="rooms.html">
+        <span class="entry__tag">01 — 单间查询</span>
+        <h2>查一间教室</h2>
+        <p>选教学楼、教室和日期，看它今天 13 节的占用与空闲。</p>
+        <span class="entry__go">进入查询</span>
+      </a>
+      <a class="entry" href="free.html">
+        <span class="entry__tag">02 — 反向查询</span>
+        <h2>按时段找空教室</h2>
+        <p>选日期和节次范围，列出整段都没有排课的教室。</p>
+        <span class="entry__go">进入查询</span>
+      </a>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <span class="footer__brand">
+      <img class="brand__mark" src="assets/uibe-logo.svg" alt="" width="26" height="26">
+      UIBE 空闲教室
+    </span>
+    <nav class="footer__nav" aria-label="页脚导航">
+      <a href="rooms.html">教室查询</a>
+      <a href="free.html">按时段找空</a>
+      <a href="about.html">数据说明</a>
+      <a href="https://4gcy6tzy6n-coder.github.io/uibe-classroom-studio/">3D 强化版 ↗</a>
+    </nav>
+    <span class="footer__legal">非官方工具 · 数据仅供找空教室参考</span>
+  </div>
+</footer>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
